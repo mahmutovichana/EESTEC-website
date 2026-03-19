@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EESTEC LC Sarajevo Website
 
-## Getting Started
+Modern single-page public site with a dedicated admin panel for managing content. Built with Next.js, Once UI, PostgreSQL, and Google OAuth.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 20.19+ (required for Prisma)
+- PostgreSQL database
+- Google OAuth credentials
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy the environment template:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+	```bash
+	copy .env.example .env.local
+	```
 
-## Learn More
+2. Fill in the values in `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+3. Install dependencies:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+	```bash
+	npm install
+	```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Create database tables (no shadow database required on shared hosting):
 
-## Deploy on Vercel
+	```bash
+	npx prisma db push
+	```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. Run the development server:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+	```bash
+	npm run dev
+	```
+
+Open http://localhost:3000 for the public site and http://localhost:3000/admin for the admin panel.
+
+## Admin access
+
+Admin accounts are controlled via `ADMIN_EMAIL_ALLOWLIST` (comma-separated emails). The default allowlist includes:
+
+- chair@eestec-sa.ba
+- it@eestec-sa.ba
+- pr@eestec-sa.ba
+
+Only approved accounts can sign in with Google OAuth.
+
+## Project structure
+
+- `src/app` – public site + admin pages
+- `src/components` – reusable UI blocks
+- `src/content` – default content used when database is empty
+- `src/lib` – auth, database, and content utilities
+- `prisma` – database schema
+
+## Production
+
+Configure production environment variables on the hosting provider (Opalstack) using the same keys as `.env.example`. Run Prisma migrations during deployment.
